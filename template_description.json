@@ -2,23 +2,22 @@
   "Authors": [
     "Janke AL"
   ],
-  "BIDSVersion": "1.1.0",
+  "BIDSVersion": "1.11.0",
   "Curators": [
     "Esteban O",
     "Goncalves M"
   ],
   "Identifier": "MNI152NLin6Asym",
-  "License": "See LICENSE file",
+  "License": "LicenseRef-FMRIB-FSL",
   "Name": "FSL's MNI ICBM 152 non-linear 6th Generation Asymmetric Average Brain Stereotaxic Registration Model",
-  "RRID": "SCR_002823",
   "ReferencesAndLinks": [
     "https://doi.org/10.1016/j.neuroimage.2012.01.024",
     "https://fsl.fmrib.ox.ac.uk/fsl/fslwiki/Atlases"
   ],
   "Species": "Homo sapiens",
-  "TemplateFlowVersion": "1.0.0",
+  "TemplateFlowVersion": "2.0.0",
   "res": {
-    "01": {
+    "1": {
       "origin": [
         -91.0,
         -126.0,
@@ -35,7 +34,7 @@
         1.0
       ]
     },
-    "02": {
+    "2": {
       "origin": [
         -90.0,
         -126.0,
@@ -52,7 +51,7 @@
         2.0
       ]
     },
-    "03": {
+    "3": {
       "origin": [
         -91.5,
         -126.0,
@@ -69,7 +68,7 @@
         0.5
       ]
     },
-    "04": {
+    "4": {
       "origin": [
         -91.3,
         -126.0,
@@ -86,7 +85,7 @@
         0.7
       ]
     },
-    "05": {
+    "5": {
       "origin": [
         -90.8,
         -126.0,
@@ -103,7 +102,7 @@
         0.8
       ]
     },
-    "06": {
+    "6": {
       "origin": [
         -89.2,
         -126.0,

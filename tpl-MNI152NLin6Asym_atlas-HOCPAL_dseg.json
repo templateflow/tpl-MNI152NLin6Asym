@@ -1,0 +1,5 @@
+{
+  "xyz": {
+    "Description": "FSL's reference point of the label (attributes x, y and z of FSL's description of the Harvard-Oxford atlas), in voxel indices (i, j, k) of the res-2 grid. FSL gives them in its LAS voxel order: i is 90 - x. The point lies inside the label; it is not the label's centre of mass."
+  }
+}

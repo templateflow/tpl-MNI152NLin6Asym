@@ -1,0 +1,19 @@
+{
+  "Name": "Resting state network parcellation",
+  "License": "CC-BY-4.0",
+  "Description": "Buckner et al. (2011) presented the first comprehensive functional atlas of the human cerebellum, based on the correlation of each cerebellar voxel with the 7 or 17 cortical resting state networks, described in Yeo et al. Parcellation is based on the data from 1000 subjects.",
+  "Authors": [
+    "Buckner RL",
+    "Krienen FM",
+    "Castellanos A",
+    "Diaz JC",
+    "Yeo BTT"
+  ],
+  "Curators": [
+    "Esteban O"
+  ],
+  "ReferencesAndLinks": [
+    "https://doi.org/10.1152/jn.00339.2011",
+    "https://github.com/DiedrichsenLab/cerebellar_atlases"
+  ]
+}

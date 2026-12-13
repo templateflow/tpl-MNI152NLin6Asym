@@ -1,10 +1,10 @@
 {
   "Description": "Local regridding of the existing MNI-space Diedrichsen anatomical atlas onto the full TemplateFlow MNI152NLin6Asym 1 mm grid.",
-  "Source": "/Users/martinnorgaard/Dropbox/Mac/Documents/GitHub/cerebellar_atlases/Diedrichsen_2009/atl-Anatom_space-MNI_dseg.nii",
+  "Source": "Diedrichsen_2009/atl-Anatom_space-MNI_dseg.nii",
   "SourceRepository": "https://github.com/DiedrichsenLab/cerebellar_atlases",
   "SourceCommit": "1b62fdc0954d34ed768ec36e81ce6a007dbe9e3c",
   "SourceSHA256": "434471d89ff329e6e14cdecb66998018fe0dcadbbe47781429148d0017598b72",
-  "Reference": "/Users/martinnorgaard/Library/Caches/templateflow/tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-01_T1w.nii.gz",
+  "Reference": "bids::tpl-MNI152NLin6Asym/tpl-MNI152NLin6Asym_res-1_T1w.nii.gz",
   "ReferenceSHA256": "f675946c0a077e0682885c3d6085f10acb0dd22b2274a6cbbf04969c08a77258",
   "SpatialReference": "MNI152NLin6Asym",
   "Interpolation": "NearestNeighbor",

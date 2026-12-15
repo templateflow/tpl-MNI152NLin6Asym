@@ -1,0 +1,22 @@
+index	name	xyz
+1	Left Cerebral White Matter	32, 37, 50
+2	Left Cerebral Cortex	20, 63, 35
+3	Left Lateral Ventricle	33, 40, 41
+4	Left Thalamus	39, 51, 39
+5	Left Caudate	39, 71, 38
+6	Left Putamen	34, 67, 34
+7	Left Pallidum	36, 62, 35
+8	Brain-Stem	46, 49, 18
+9	Left Hippocampus	31, 54, 27
+10	Left Amygdala	33, 61, 27
+11	Left Accumbens	40, 70, 33
+12	Right Cerebral White Matter	61, 38, 51
+13	Right Cerebral Cortex	65, 42, 61
+14	Right Lateral Ventricle	55, 45, 44
+15	Right Thalamus	52, 51, 39
+16	Right Caudate	51, 72, 37
+17	Right Putamen	56, 68, 34
+18	Right Pallidum	55, 61, 35
+19	Right Hippocampus	59, 57, 25
+20	Right Amygdala	58, 63, 25
+21	Right Accumbens	50, 69, 32

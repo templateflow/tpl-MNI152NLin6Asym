@@ -1,0 +1,20 @@
+{
+  "Name": "Probabilistic atlas of cerebellar lobules",
+  "License": "CC-BY-4.0",
+  "Description": "The anatomical definitions are based on the MRI atlas of an individual cerebellum by Schmahmann et al. (2000). We manually identified the main lobules on MRI scans of 20 healthy young participants (ROIs 1-28). Using a different set of 23 participants, we also identified the deep cerebellar nuclei (ROIs 29-34).",
+  "Authors": [
+    "Diedrichsen J",
+    "Balsters JH",
+    "Flavell J",
+    "Cussans E",
+    "Ramnani N"
+  ],
+  "Curators": [
+    "Esteban O"
+  ],
+  "ReferencesAndLinks": [
+    "https://doi.org/10.1016/j.neuroimage.2009.01.045",
+    "https://doi.org/10.1016/j.neuroimage.2010.10.035",
+    "https://www.diedrichsenlab.org/imaging/propatlas.htm"
+  ]
+}

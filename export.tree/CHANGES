@@ -1,0 +1,219 @@
+2.0.1 2026-12-15
+  - The former names of the Schaefer2018 17-network parcellations of 500, 600, 800 and
+    1000 parcels (the res-01 and res-02 images and their tables) serve again the files
+    they had before 2.0.0, with their former parcel numbers, and .renames.tsv lists them
+    as removed (n/a) instead of renamed. Released clients keep the former tables in their
+    home folders and download the images by name: with 2.0.0, they got the renumbered
+    images. The new names keep CBIG's current numbering.
+
+2.0.0 2026-12-15
+  - File names follow TemplateFlow 2.0 (BIDS 1.11.0): 103 files renamed and 12
+    removed. .renames.tsv lists the former names, which the TemplateFlow client
+    serves, with a warning, until its version 27.0.
+  - template_description.json: res blocks follow the file names and the image headers;
+    BIDSVersion 1.11.0, TemplateFlowVersion 2.0.0.
+  - Licenses: License LicenseRef-FMRIB-FSL (was 'See LICENSE file'); LICENSE holds the
+    text of LicenseRef-FMRIB-FSL; docs/licenses/ has the texts of
+    LicenseRef-HCPpipelines and MIT.
+  - Atlases: tpl-MNI152NLin6Asym_atlases.tsv describes the atlases (each row generates
+    its atlas-<label>_description.json).
+  - References to renamed files follow the new names in 1 JSON file.
+  - template_description.json: RRID corrected.
+  - tpl-MNI152NLin6Asym_atlas-Diedrichsen2009_res-1_dseg.json: Source corrected.
+  - New files: LICENSE, README.md, docs/atlases/Buckner2011.md,
+    docs/atlases/Diedrichsen2009.md, docs/atlases/HCP.md, docs/atlases/HOCPA.md,
+    docs/atlases/HOCPAL.md, docs/atlases/HOSPA.md, docs/atlases/Schaefer2018.md,
+    tpl-MNI152NLin6Asym_atlas-HCP_dseg.tsv,
+    tpl-MNI152NLin6Asym_atlas-HOCPAL_dseg.json,
+    tpl-MNI152NLin6Asym_atlas-HOCPAL_probseg.json,
+    tpl-MNI152NLin6Asym_atlas-HOCPAL_probseg.tsv,
+    tpl-MNI152NLin6Asym_atlas-HOCPA_dseg.json,
+    tpl-MNI152NLin6Asym_atlas-HOCPA_probseg.json,
+    tpl-MNI152NLin6Asym_atlas-HOCPA_probseg.tsv,
+    tpl-MNI152NLin6Asym_atlas-HOSPA_dseg.json,
+    tpl-MNI152NLin6Asym_atlas-HOSPA_probseg.json,
+    tpl-MNI152NLin6Asym_atlas-HOSPA_probseg.tsv.
+
+## Fri Dec 11 00:00:00 2026 - Harvard-Oxford probabilities, label storage, Schaefer2018 and Buckner2011 tables
+The probability images of the Harvard-Oxford atlases (HOCPA, HOCPAL and HOSPA, res-01 and
+res-02) are written again from FSL's 4D images: HarvardOxford-{cort,sub}-prob-{1,2}mm.nii.gz of
+FSL's data_atlases 2103.0, and HarvardOxford-cortl-prob-{1,2}mm.nii.gz of the Harvard-Oxford
+archive on NITRC (https://www.nitrc.org/frs/download.php/9902/HarvardOxford.tgz; FSL's
+repository does not hold the lateralized atlas). The x axis is reversed to the template's RAS
+order and the percentages are divided by 100; each file stores the probabilities as int16 with
+scl_slope = max / 32767 and scl_inter 0 (scripts/harvard_oxford_probseg.py), so it reads as
+FSL's values within 1.6e-5; in the HOSPA images, 4,999 (res-01) and 2,804 (res-02) of FSL's
+non-zero probabilities are below half a step (1.5e-5) and read as 0. The previous HOCPA and
+HOCPAL images held only zeros, and the HOSPA images read FSL's probabilities times 0.0001:
+sanitize.py had scaled them twice in May 2019.
+The 21 label images stored as uint8 (18 Harvard-Oxford, Buckner2011 seg-7n and seg-17n,
+Diedrichsen2009) are stored as int16 without scaling (scripts/set_storage.py), with the same
+labels.
+The 16 Schaefer2018 label tables follow CBIG's current files (freeview_lut of
+ThomasYeoLab/CBIG commit 634f676, with the parcel names CBIG corrected in release v0.14.3),
+and the 17-network images of 500, 600, 800 and 1000 parcels (res-01 and res-02) take CBIG's
+current numbering, which renumbers the same parcels one to one
+(scripts/update_schaefer2018.py). The other 24 images are the same in both CBIG versions.
+The Buckner2011 label tables (edited by hand, as tpl-SUIT's on 2026-12-09): in seg-7n, label 6,
+"Netowrk6", becomes "Network6", and the colours of labels 1 and 7, #771286 and #cc3e4e, become
+#781286 and #cd3e4e, the colours of FreeSurfer's 7-network table, which the lab's LUT and GIFTI
+files carry; in seg-17n, labels 8 and 9, "Networks_8" and "Networks_9", become "Network_8" and
+"Network_9", as the lab's LUT and GIFTI files name them.
+
+## Wed Dec  2 00:00:00 2026 - Former names of the MNIInfant transforms
+Added .renames.tsv, which maps the 11 former names of the MNIInfant transforms,
+tpl-MNI152NLin6Asym_from-MNIInfant+{1..11}_xfm.h5, to their current names,
+tpl-MNI152NLin6Asym_from-MNIInfant+{1..11}_mode-image_xfm.h5. Released clients still listed and
+downloaded the former names, whose copies on S3 had been removed. With
+templateflow/actions-template#7, the export action serves the former names again, pointing at the
+current files (templateflow/tpl-MNI152NLin6Asym#13).
+(e63a97a, 8d4d82e, Oscar Esteban)
+
+## Mon Nov 30 00:00:00 2026 - Diedrichsen2009 atlas
+Added the Diedrichsen2009 cerebellar atlas on the 1 mm grid:
+tpl-MNI152NLin6Asym_res-01_atlas-Diedrichsen2009_dseg.nii.gz, its label table
+tpl-MNI152NLin6Asym_res-01_atlas-Diedrichsen2009_dseg.tsv (34 labels; index, name, color) and the
+sidecar tpl-MNI152NLin6Asym_res-01_atlas-Diedrichsen2009_dseg.json. The sidecar names the source
+(DiedrichsenLab/cerebellar_atlases, commit 1b62fdc), says the atlas was regridded with
+nearest-neighbour interpolation and an identity registration in world coordinates, and records a
+check that every label and its voxel count were kept. The image and the table are those proposed by
+Martin Norgaard in templateflow/tpl-MNI152NLin6Asym#12.
+(a72ae0f, 6cde818, Oscar Esteban)
+
+## Tue Oct 13 00:00:00 2026 - Harvard-Oxford lateralized (HOCPAL) label table
+tpl-MNI152NLin6Asym_atlas-HOCPAL_dseg.tsv was replaced with the table that nilearn's
+fetch_atlas_harvard_oxford gives: 96 regions with indices 1 to 96, a Background row with index 0,
+and the columns index and name. Before, it listed 52 regions with indices between 0 and 95 and an
+xyz column, so 43 to 45 label values of each HOCPAL image had no row. Chris Cox checked it against
+the HOCPA images, voxel by voxel: each HOCPA label falls on its left or right HOCPAL label
+(templateflow/tpl-MNI152NLin6Asym#11, merged on 2026-12-11).
+(f3eae2f, Chris Cox)
+
+## Wed Oct  7 00:00:00 2026 - Buckner2011 atlas
+Added the Buckner2011 atlas on the 1 mm grid, in its 7- and 17-network versions:
+tpl-MNI152NLin6Asym_res-01_atlas-Buckner2011_seg-{7n,17n}_dseg.nii.gz, with the label tables
+tpl-MNI152NLin6Asym_res-01_atlas-Buckner2011_seg-{7n,17n}_dseg.tsv (7 and 17 labels; index, name,
+color).
+(69f3e0e, 5123ec0, Oscar Esteban)
+
+## Tue Jan  6 00:00:00 2026 - Harvard-Oxford cortical (HOCPA) label table
+tpl-MNI152NLin6Asym_atlas-HOCPA_dseg.tsv was rewritten. It now lists 48 regions, with indices 1 to 48
+and the columns index and name. Before, it listed 26 regions with indices between 0 and 47 and an xyz
+column; regions such as "Inferior Frontal Gyrus, pars triangularis" were missing. The images and the
+other Harvard-Oxford tables did not change.
+(ba36c3c, 85d0f3d, c906e8d, Oscar Esteban)
+
+## Tue Aug 12 00:00:00 2025 - MNIInfant transforms renamed
+The 11 transforms added on 2025-08-08 were renamed to carry the mode entity:
+tpl-MNI152NLin6Asym_from-MNIInfant+{1..11}_xfm.h5 became
+tpl-MNI152NLin6Asym_from-MNIInfant+{1..11}_mode-image_xfm.h5. Their content did not change.
+(6b88c17, mathiasg)
+
+## Fri Aug  8 00:00:00 2025 - Transforms from MNIInfant
+Added 11 transforms from the MNIInfant cohorts 1 to 11 to this template:
+tpl-MNI152NLin6Asym_from-MNIInfant+{1..11}_xfm.h5. Added scripts/mniinfant-to-mni152nlin6asym.py, a
+workflow that registers one template to another with ANTs, on brain-masked T1w images.
+(a5600a0, mathiasg)
+
+## Thu Jan  6 00:00:00 2022 - DiFuMo atlas
+Added the DiFuMo probabilistic atlas at res-02, in five dimensionalities:
+tpl-MNI152NLin6Asym_res-02_atlas-DiFuMo_desc-{64,128,256,512,1024}dimensions_probseg.nii.gz, with
+the tables tpl-MNI152NLin6Asym_atlas-DiFuMo_desc-{64,128,256,512,1024}dimensions_probseg.tsv (one row
+per component: name, Yeo 7- and 17-network labels, GM, WM and CSF). The commit says the images were
+resampled from MNI152NLin2009cAsym. The tables are identical to those of tpl-MNI152NLin2009cAsym.
+They were first stored in the annex and moved into git the same day, with the same content.
+(e7d9833, a68885d, Oscar Esteban)
+
+## Wed Jan  5 00:00:00 2022 - Transform from MNI152NLin2009cAsym
+Added tpl-MNI152NLin6Asym_from-MNI152NLin2009cAsym_mode-image_xfm.h5 and
+tpl-MNI152NLin6Asym_from-MNI152NLin2009cAsym_mode-image_xfm.mat.
+(00ecdc2, Oscar Esteban)
+
+## Tue Jan  4 00:00:00 2022 - Species in the description
+template_description.json: added "Species": "Homo sapiens".
+(d71c501, Oscar Esteban)
+
+## Tue Apr  7 00:00:00 2020 - Curators and references in the description
+template_description.json: ReferencesAndLinks is a list again, with the same two entries. The
+Acknowledgements and HowToAcknowledge fields were replaced by a Curators list (Esteban O,
+Goncalves M). The file was reformatted with one value per line. During the day the file was stored
+in the annex for a few hours, then moved back into git with the final content.
+(06bcc0a, 451dec1, 9f73ed0, 054816f, a538e4d, 9f1ae7d, oesteban)
+
+## Thu Feb 27 00:00:00 2020 - Numbered references
+template_description.json: ReferencesAndLinks became a numbered mapping. Entry "1" is
+https://doi.org/10.1016/j.neuroimage.2012.01.024 (it was the full citation of Evans et al. 2012) and
+entry "2" is the FSL atlases page. HowToAcknowledge now reads "Reference the following entries from
+the ReferencesAndLinks field: {1}" (it read "Pleace cite Evans AC et al. 2012").
+(d96e00b, mathiasg)
+
+## Fri Nov 22 00:00:00 2019 - Resources from the HCP Pipelines
+Added images that the commit calls resources from the HCP Pipelines. At res-04 (0.7 mm), added
+tpl-MNI152NLin6Asym_res-04_{T2w,desc-brain_T1w,desc-brain_T2w,desc-brain_mask}.nii.gz, and
+tpl-MNI152NLin6Asym_res-04_T1w.nii.gz, added on 2019-11-01, was replaced by a new file (15,845,976
+bytes instead of 6,114,106). At a new res-05 (0.8 mm), added
+tpl-MNI152NLin6Asym_res-05_{T1w,T2w,desc-brain_T1w,desc-brain_T2w,desc-brain_mask}.nii.gz. Added
+the HCP segmentation at res-02 and at a new res-06 (1.6 mm),
+tpl-MNI152NLin6Asym_res-{02,06}_atlas-HCP_dseg.nii.gz, and the mask
+tpl-MNI152NLin6Asym_res-02_atlas-HCP_desc-dilBrain_mask.nii.gz (12 new files in all).
+template_description.json gained res-05 (227 x 272 x 227) and res-06 (113 x 136 x 113), and
+Goncalves M in Acknowledgements. scripts/sanitize.py now processes every tpl-*.nii.gz file and no
+longer has rules for atlases. Earlier that day, atlas-HCP_dseg had been added at res-02 and res-05
+(then defined as 1.6 mm); both files were replaced by the ones above.
+(9bdd5fc, 7e3b15e, 944ee96, mathiasg; 1859b0e, 5e1c149, 40c0c1c, d66a13f, 796ab78, oesteban)
+
+## Fri Nov  1 00:00:00 2019 - res-04 T1w image
+Added tpl-MNI152NLin6Asym_res-04_T1w.nii.gz and the res-04 entry of template_description.json
+(0.7 mm, 260 x 311 x 260).
+(392c2b0, 7d4a43c, oesteban)
+
+## Fri Sep 27 00:00:00 2019 - Harvard-Oxford subcortical (HOSPA) label table
+tpl-MNI152NLin6Asym_atlas-HOSPA_dseg.tsv: added rows for the background (0) and the brainstem (8),
+and the other 20 regions moved up by one index, so that they start at 1. As reported in
+templateflow/tpl-MNI152NLin6Asym#2, the table missed the brainstem, which is in the images, and its
+indices started at 0 while the labels of the images start at 1. The commit was merged on 2020-04-21
+(templateflow/tpl-MNI152NLin6Asym#3).
+(c9c236d, wiheto; 38524d1, Oscar Esteban)
+
+## Tue May 28 00:00:00 2019 - Schaefer2018 label tables
+Added the 16 label tables of the Schaefer2018 parcellations,
+tpl-MNI152NLin6Asym_atlas-Schaefer2018_desc-{100,200,300,400,500,600,800,1000}Parcels{7,17}Networks_dseg.tsv
+(index, name, color), and scripts/schaefer.py, which writes such tables. scripts/sanitize.py now
+applies to every atlas image.
+(1e37eca, 6b13a67, oesteban)
+
+## Fri May 10 00:00:00 2019 - Schaefer2018 parcellations
+Added the Schaefer2018 parcellations at res-01 and res-02, for 7 and 17 networks and 100 to 1000
+parcels (no 700 or 900):
+tpl-MNI152NLin6Asym_res-{01,02}_atlas-Schaefer2018_desc-{100,200,300,400,500,600,800,1000}Parcels{7,17}Networks_dseg.nii.gz
+(32 files). scripts/sanitize.py was pointed at these files.
+(1f6a39c, oesteban)
+
+## Thu May  9 00:00:00 2019 - Harvard-Oxford atlases
+Added the Harvard-Oxford atlases HOCPA, HOCPAL and HOSPA at res-01 and res-02: probability maps
+tpl-MNI152NLin6Asym_res-{01,02}_atlas-{HOCPA,HOCPAL,HOSPA}_probseg.nii.gz and discrete segmentations
+tpl-MNI152NLin6Asym_res-{01,02}_atlas-{HOCPA,HOCPAL,HOSPA}_desc-{th0,th25,th50}_dseg.nii.gz (24
+images), with the label tables tpl-MNI152NLin6Asym_atlas-{HOCPA,HOCPAL,HOSPA}_dseg.tsv (26, 52 and 20
+regions; index, name, xyz). The images added on 2019-05-08 were replaced the next day by curated
+versions (all 24 files changed). scripts/sanitize.py gained rules for them: uint8 data, probability
+maps stored with a scale factor of 0.01, and float32 for the HOSPA probability map.
+(e5d661b, 959bc43, 8986f28, oesteban)
+
+## Mon Apr  1 00:00:00 2019 - Reference to Evans et al. (2012)
+template_description.json: the reference to Grabner et al. (2006) was replaced by Evans et al.,
+Brain templates and atlases, NeuroImage 62(2), 2012 (doi:10.1016/j.neuroimage.2012.01.024),
+following templateflow/templateflow#6. HowToAcknowledge, empty until then, asks to cite
+Evans AC et al. 2012.
+(0bf345d, Oscar Esteban)
+
+## Thu Mar 28 00:00:00 2019 - Initial upload
+Added the template: T1w images at res-01 (1 mm), res-02 (2 mm) and res-03 (0.5 mm),
+tpl-MNI152NLin6Asym_res-{01,02,03}_T1w.nii.gz; brain-extracted T1w images and brain masks at res-01
+and res-02, tpl-MNI152NLin6Asym_res-{01,02}_desc-brain_{T1w,mask}.nii.gz; and
+tpl-MNI152NLin6Asym_res-01_desc-HippocampusDil8_mask.nii.gz,
+tpl-MNI152NLin6Asym_res-02_desc-LR_T1w.nii.gz, tpl-MNI152NLin6Asym_res-02_desc-b0_mask.nii.gz and
+tpl-MNI152NLin6Asym_res-02_desc-eyes_mask.nii.gz (11 images). Added template_description.json (name
+"FSL's MNI ICBM 152 non-linear 6th Generation Asymmetric Average Brain Stereotaxic Registration
+Model", author Janke AL, RRID SCR_002823, the three resolutions) and scripts/sanitize.py, which
+reorients images to RAS, stores int16 data (uint8 for masks) and sets the qform and sform codes to 4.
+(ae81610, f94e9cc, 04afbae, 0b6662e, oesteban)

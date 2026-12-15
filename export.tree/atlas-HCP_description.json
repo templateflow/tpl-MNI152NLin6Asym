@@ -1,0 +1,26 @@
+{
+  "Name": "Subcortical structures of the HCP greyordinates",
+  "License": "LicenseRef-HCPpipelines",
+  "Description": "The 19 subcortical structures of the greyordinates of the Human Connectome Project (CIFTI), from the HCP Pipelines.",
+  "Authors": [
+    "Glasser MF",
+    "Sotiropoulos SN",
+    "Wilson JA",
+    "Coalson TS",
+    "Fischl B",
+    "Andersson JL",
+    "Xu J",
+    "Jbabdi S",
+    "Webster M",
+    "Polimeni JR",
+    "Van Essen DC",
+    "Jenkinson M"
+  ],
+  "Curators": [
+    "Goncalves M"
+  ],
+  "ReferencesAndLinks": [
+    "https://doi.org/10.1016/j.neuroimage.2013.04.127",
+    "https://github.com/Washington-University/HCPpipelines"
+  ]
+}
